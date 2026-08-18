@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sadique Ali — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Fixed nav / status bar -->
+<header class="statusbar">
+  <div class="statusbar__brand">Sadique<span class="dot">_</span></div>
+  <nav class="statusbar__nav">
+    <a href="#stats">stats</a>
+    <a href="#quests">side_quests</a>
+    <a href="#projects">projects</a>
+    <a href="#connect">connect</a>
+  </nav>
+  <div class="statusbar__ping" aria-hidden="true"><span class="ping-dot"></span>online</div>
+</header>
+
+<main>
+
+  <!-- HERO — boots up like a terminal, then reveals a character card -->
+  <section class="hero" id="top">
+    <div class="hero__terminal" aria-hidden="true">
+      <p class="terminal-line" id="bootLine">&gt; <span id="typedText"></span><span class="cursor">_</span></p>
+    </div>
+
+    <div class="charcard" id="charCard">
+      <div class="charcard__top">
+        <span class="charcard__label">CHARACTER SHEET</span>
+        <span class="charcard__level">LVL 03</span>
+      </div>
+
+      <h1 class="charcard__name">Sadique Ali</h1>
+      <p class="charcard__class">Class: <strong>CSE Undergrad</strong> &nbsp;·&nbsp; Guild: <strong>CMR University</strong></p>
+
+      <div class="xp">
+        <div class="xp__labels">
+          <span>Semester Progress</span>
+          <span class="mono">Year 3 / 4</span>
+        </div>
+        <div class="xp__track">
+          <div class="xp__fill" style="width:75%"></div>
+        </div>
+      </div>
+
+      <p class="charcard__bio">
+        Third-year B.Tech CSE student who builds things for the web and mobile, and is deep
+        in a long-running side quest to actually understand how AI systems work under the hood.
+      </p>
+
+      <div class="charcard__cta">
+        <a href="#connect" class="btn btn--primary">Connect</a>
+        <a href="#projects" class="btn btn--ghost">View Quest Log</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS — skill bars -->
+  <section class="section" id="stats">
+    <h2 class="section__heading"><span class="mono eyebrow">01 // ATTRIBUTES</span>Stats</h2>
+    <p class="section__sub">The skills I actively level up.</p>
+
+    <div class="stats">
+      <div class="stat" data-level="82">
+        <div class="stat__head">
+          <span class="stat__name">Programming</span>
+          <span class="stat__value mono">82</span>
+        </div>
+        <div class="stat__track"><div class="stat__fill"></div></div>
+      </div>
+
+      <div class="stat" data-level="70">
+        <div class="stat__head">
+          <span class="stat__name">App Development</span>
+          <span class="stat__value mono">70</span>
+        </div>
+        <div class="stat__track"><div class="stat__fill"></div></div>
+      </div>
+
+      <div class="stat" data-level="65">
+        <div class="stat__head">
+          <span class="stat__name">Artificial Intelligence</span>
+          <span class="stat__value mono">65</span>
+        </div>
+        <div class="stat__track"><div class="stat__fill"></div></div>
+      </div>
+    </div>
+    <p class="stats__note mono">// numbers are self-rated, editable in index.html</p>
+  </section>
+
+  <!-- SIDE QUESTS — hobbies as unlocked achievements -->
+  <section class="section" id="quests">
+    <h2 class="section__heading"><span class="mono eyebrow">02 // OFF-SCREEN</span>Side Quests</h2>
+    <p class="section__sub">What I do when I close the IDE.</p>
+
+    <div class="achievements">
+      <div class="achievement">
+        <div class="achievement__icon" aria-hidden="true">🎮</div>
+        <div>
+          <h3>PC Gaming</h3>
+          <p>Unwind by grinding a different kind of level — strategy, competitive, and open-world alike.</p>
+        </div>
+        <span class="achievement__tag mono">UNLOCKED</span>
+      </div>
+
+      <div class="achievement">
+        <div class="achievement__icon" aria-hidden="true">🏋️</div>
+        <div>
+          <h3>Gym</h3>
+          <p>Consistency in the gym is the same muscle as consistency in debugging. Both take reps.</p>
+        </div>
+        <span class="achievement__tag mono">UNLOCKED</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS — honest empty state, ready to be filled in -->
+  <section class="section" id="projects">
+    <h2 class="section__heading"><span class="mono eyebrow">03 // QUEST LOG</span>Projects</h2>
+    <p class="section__sub">Quests not yet logged. Add your builds here as you ship them.</p>
+
+    <div class="quests">
+      <div class="quest quest--locked">
+        <span class="quest__status mono">// LOCKED</span>
+        <h3>Add your first project</h3>
+        <p>Title, tech stack, and a link go here. Open <code>index.html</code> and edit this card.</p>
+      </div>
+      <div class="quest quest--locked">
+        <span class="quest__status mono">// LOCKED</span>
+        <h3>Add your second project</h3>
+        <p>Swap this placeholder for a real build — app, script, or experiment.</p>
+      </div>
+      <div class="quest quest--locked">
+        <span class="quest__status mono">// LOCKED</span>
+        <h3>Add your third project</h3>
+        <p>Keep going. A quest log fills up fast once you start shipping.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT — contact as terminal output -->
+  <section class="section section--connect" id="connect">
+    <h2 class="section__heading"><span class="mono eyebrow">04 // CONNECT</span>Get In Touch</h2>
+    <p class="section__sub">Reach out — I reply fastest over email.</p>
+
+    <div class="terminal-card">
+      <div class="terminal-card__bar">
+        <span class="tc-dot"></span><span class="tc-dot"></span><span class="tc-dot"></span>
+        <span class="mono terminal-card__title">contact.sh</span>
+      </div>
+      <div class="terminal-card__body mono">
+        <p>$ cat contact.txt</p>
+        <p class="tc-row">
+          <span class="tc-key">name</span>: Sadique Ali
+        </p>
+        <p class="tc-row">
+          <span class="tc-key">email</span>: <a href="mailto:sadique.ali@cmr.edu.in">sadique.ali@cmr.edu.in</a>
+          <button class="copy-btn" data-copy="sadique.ali@cmr.edu.in" aria-label="Copy email">copy</button>
+        </p>
+        <p class="tc-row">
+          <span class="tc-key">phone</span>: <a href="tel:7458896240">7458896240</a>
+          <button class="copy-btn" data-copy="7458896240" aria-label="Copy phone">copy</button>
+        </p>
+        <p class="tc-row">
+          <span class="tc-key">university</span>: CMR University
+        </p>
+        <p class="tc-row">
+          <span class="tc-key">status</span>: <span class="status-open">open to opportunities</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p class="mono">&copy; <span id="year"></span> Sadique Ali — built with HTML, CSS &amp; JS.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
