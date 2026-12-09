@@ -1,87 +1,38 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 
-  // ----- Footer year -----
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // ----- Terminal boot / typing effect -----
-  const typedEl = document.getElementById('typedText');
-  const bootMessage = 'initializing profile: sadique_ali.dev';
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (typedEl) {
-    if (prefersReducedMotion) {
-      typedEl.textContent = bootMessage;
-    } else {
-      let i = 0;
-      const type = () => {
-        if (i <= bootMessage.length) {
-          typedEl.textContent = bootMessage.slice(0, i);
-          i++;
-          setTimeout(type, 32);
-        }
-      };
-      type();
-    }
+  const menuToggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('primaryNav');
+  if (menuToggle && nav) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    });
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+      });
+    });
   }
 
-  // ----- Animate stat bars when they scroll into view -----
-  const stats = document.querySelectorAll('.stat');
-  stats.forEach(stat => {
-    const level = stat.getAttribute('data-level') || '0';
-    stat.style.setProperty('--target', level + '%');
-  });
-
-  const statObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        statObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.4 });
-
-  stats.forEach(stat => statObserver.observe(stat));
-
-  // ----- Copy to clipboard buttons -----
-  const toast = document.getElementById('toast');
-  let toastTimer;
-
-  const showToast = (message) => {
-    toast.textContent = message;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
-  };
-
-  document.querySelectorAll('.copy-btn').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const value = btn.getAttribute('data-copy');
-      try {
-        await navigator.clipboard.writeText(value);
-        showToast(`Copied: ${value}`);
-      } catch (err) {
-        showToast('Could not copy — copy manually instead');
-      }
+  const filterButtons = document.querySelectorAll('.filter-button');
+  const projectCards = document.querySelectorAll('.project-card');
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      filterButtons.forEach(item => {
+        const active = item === button;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      projectCards.forEach(card => {
+        const visible = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('is-hidden', !visible);
+      });
     });
   });
-
-  // ----- Active nav link on scroll -----
-  const navLinks = document.querySelectorAll('.statusbar__nav a');
-  const sections = Array.from(navLinks)
-    .map(link => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-
-  const navObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const id = '#' + entry.target.id;
-      const link = document.querySelector(`.statusbar__nav a[href="${id}"]`);
-      if (!link) return;
-      if (entry.isIntersecting) {
-        navLinks.forEach(l => l.style.color = '');
-        link.style.color = 'var(--teal)';
-      }
-    });
-  }, { threshold: 0.5 });
-
-  sections.forEach(section => navObserver.observe(section));
 });
